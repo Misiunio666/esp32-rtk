@@ -1,0 +1,27 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "app_config.c"
+        "storage.c"
+        "nmea.c"
+        "gnss.c"
+        "logger.c"
+        "wifi.c"
+        "ntrip.c"
+        "display.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        driver
+        esp_lcd
+        esp_lcd_st7735
+        esp_timer
+        esp_ringbuf
+        esp_wifi
+        esp_netif
+        esp_event
+        nvs_flash
+        fatfs
+        sdmmc
+        mbedtls
+        lwip
+)

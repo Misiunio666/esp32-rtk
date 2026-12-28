@@ -1,0 +1,23 @@
+# Target: ESP32 by default (TTGO T-TS V1.4). For an ESP32-S3: idf.py set-target esp32s3
+
+# Flash / partitions (WiFi + LVGL need more than the default 1 MB app slot)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+# Long file names on the SD card (track files are named by UTC date/time)
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+
+# LVGL fonts used by the status screen (10-16 for small panels, 20/28 for 240 px wide)
+CONFIG_LV_FONT_MONTSERRAT_10=y
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+
+# DHCP hostname shown in the phone hotspot's device list
+CONFIG_LWIP_LOCAL_HOSTNAME="rtk-rover"

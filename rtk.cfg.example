@@ -1,0 +1,19 @@
+# Copy to the root of the SD card as rtk.cfg - values here override menuconfig.
+# Read once at boot. Holds passwords: keep your copy private (rtk.cfg is git-ignored).
+
+wifi_ssid = MyPhoneHotspot
+wifi_pass = secret
+
+# Example: ASG-EUPOS (Poland, free account after registration), single
+# station Lodz, RTCM 3.2 MSM5. Any RTCM 3 MSM caster works.
+ntrip_host = 91.198.76.2
+ntrip_port = 8086
+ntrip_mount = LODZ_RTCM_3_2
+ntrip_user = user
+ntrip_pass = password
+
+# 1 = NTRIP v1 (widest support), 2 = NTRIP v2
+ntrip_version = 1
+
+# Seconds between GGA uploads to the caster (needed for VRS mountpoints), 0 = never
+gga_interval = 10

@@ -1,0 +1,347 @@
+menu "RTK receiver"
+
+    choice RTK_BOARD
+        prompt "Board"
+        default RTK_BOARD_TTGO_TS if IDF_TARGET_ESP32
+        default RTK_BOARD_CUSTOM
+        help
+            Selecting a board sets the default pins and display options below.
+
+        config RTK_BOARD_TTGO_TS
+            bool "LilyGO TTGO T-TS V1.4 (ESP32, ST7735 128x160, 3 buttons, SD slot)"
+            depends on IDF_TARGET_ESP32
+        config RTK_BOARD_CUSTOM
+            bool "Custom wiring"
+    endchoice
+
+    menu "WiFi"
+        config RTK_WIFI_SSID
+            string "Hotspot SSID"
+            default ""
+            help
+                Can be overridden by wifi_ssid= in /sdcard/rtk.cfg.
+
+        config RTK_WIFI_PASSWORD
+            string "Hotspot password"
+            default ""
+    endmenu
+
+    menu "NTRIP"
+        config RTK_NTRIP_HOST
+            string "Caster host"
+            default ""
+            help
+                Leave empty to disable the NTRIP client. Can be overridden by
+                ntrip_host= in /sdcard/rtk.cfg.
+
+        config RTK_NTRIP_PORT
+            int "Caster port"
+            range 1 65535
+            default 2101
+
+        config RTK_NTRIP_MOUNT
+            string "Mountpoint"
+            default ""
+
+        config RTK_NTRIP_USER
+            string "User"
+            default ""
+
+        config RTK_NTRIP_PASSWORD
+            string "Password"
+            default ""
+
+        config RTK_NTRIP_VERSION
+            int "NTRIP protocol version (1 or 2)"
+            range 1 2
+            default 1
+            help
+                Version 1 is the most widely supported. Version 2 uses HTTP/1.1
+                and may use chunked transfer encoding (handled by the client).
+
+        config RTK_NTRIP_GGA_INTERVAL
+            int "GGA upload interval [s] (0 = never)"
+            range 0 600
+            default 10
+            help
+                VRS / nearest-base mountpoints need the rover position.
+    endmenu
+
+    menu "GNSS (LC29H)"
+        config RTK_GNSS_UART_NUM
+            int "UART number"
+            range 1 2
+            default 1
+
+        config RTK_GNSS_TX_GPIO
+            int "ESP TX -> LC29H RX GPIO"
+            range 0 48
+            default 32 if RTK_BOARD_TTGO_TS
+            default 25 if IDF_TARGET_ESP32
+            default 17
+
+        config RTK_GNSS_RX_GPIO
+            int "ESP RX <- LC29H TX GPIO"
+            range 0 48
+            default 33 if RTK_BOARD_TTGO_TS
+            default 26 if IDF_TARGET_ESP32
+            default 18
+
+        config RTK_GNSS_BAUD
+            int "Baud rate"
+            default 115200
+
+        config RTK_GNSS_ENABLE_EPE
+            bool "Enable PQTMEPE (position error estimate) at boot"
+            default y
+            help
+                Sends $PQTMCFGMSGRATE,W,PQTMEPE,1,2 to the receiver. PQTMEPE
+                gives the estimated horizontal and vertical position error
+                shown as accuracy on screen. (LC29H(DA) does not support GST.)
+    endmenu
+
+    menu "Display (SPI)"
+        config RTK_LCD_ENABLE
+            bool "Enable display"
+            default y
+
+        if RTK_LCD_ENABLE
+            choice RTK_LCD_DRIVER
+                prompt "Controller"
+                default RTK_LCD_ST7735 if RTK_BOARD_TTGO_TS
+                default RTK_LCD_ST7789
+
+                config RTK_LCD_ST7789
+                    bool "ST7789"
+                config RTK_LCD_ST7735
+                    bool "ST7735 / ST7735S"
+            endchoice
+
+            config RTK_LCD_H_RES
+                int "Horizontal resolution"
+                default 128 if RTK_BOARD_TTGO_TS
+                default 240
+
+            config RTK_LCD_V_RES
+                int "Vertical resolution"
+                default 160 if RTK_BOARD_TTGO_TS
+                default 320
+
+            config RTK_LCD_GAP_X
+                int "Column offset"
+                default 2 if RTK_BOARD_TTGO_TS
+                default 0
+
+            config RTK_LCD_GAP_Y
+                int "Row offset"
+                default 1 if RTK_BOARD_TTGO_TS
+                default 0
+                help
+                    Many 1.3" 240x240 ST7789 modules need 80 here (depending on rotation).
+
+            config RTK_LCD_BGR
+                bool "BGR colour order (swap if red and blue are exchanged)"
+                default n
+
+            config RTK_LCD_INVERT_COLORS
+                bool "Invert colors (most IPS ST7789 panels need this)"
+                default n if RTK_LCD_ST7735
+                default y
+
+            config RTK_LCD_SWAP_XY
+                bool "Swap X/Y (landscape)"
+                default n
+
+            config RTK_LCD_MIRROR_X
+                bool "Mirror X"
+                default y if RTK_BOARD_TTGO_TS
+                default n
+
+            config RTK_LCD_MIRROR_Y
+                bool "Mirror Y"
+                default y if RTK_BOARD_TTGO_TS
+                default n
+
+            config RTK_LCD_PCLK_MHZ
+                int "SPI clock [MHz]"
+                range 1 80
+                default 20 if RTK_LCD_ST7735
+                default 40
+
+            config RTK_LCD_SCLK_GPIO
+                int "SCLK GPIO"
+                default 5 if RTK_BOARD_TTGO_TS
+                default 18 if IDF_TARGET_ESP32
+                default 12
+
+            config RTK_LCD_MOSI_GPIO
+                int "MOSI (SDA) GPIO"
+                default 23 if IDF_TARGET_ESP32
+                default 11
+
+            config RTK_LCD_CS_GPIO
+                int "CS GPIO (-1 if tied low)"
+                range -1 48
+                default 16 if RTK_BOARD_TTGO_TS
+                default 5 if IDF_TARGET_ESP32
+                default 10
+
+            config RTK_LCD_DC_GPIO
+                int "DC GPIO"
+                default 17 if RTK_BOARD_TTGO_TS
+                default 27 if IDF_TARGET_ESP32
+                default 9
+
+            config RTK_LCD_RST_GPIO
+                int "RESET GPIO (-1 = software reset)"
+                range -1 48
+                default -1 if RTK_BOARD_TTGO_TS
+                default 33 if IDF_TARGET_ESP32
+                default 8
+                help
+                    On the TTGO T-TS the reset line goes to GPIO9, a flash pin,
+                    so the firmware uses a software reset instead.
+
+            config RTK_LCD_BL_GPIO
+                int "Backlight GPIO (-1 if always on)"
+                range -1 48
+                default -1 if RTK_BOARD_TTGO_TS
+                default 32 if IDF_TARGET_ESP32
+                default 7
+
+            config RTK_LCD_BL_ON_LEVEL
+                int "Backlight on level"
+                range 0 1
+                default 1
+
+            config RTK_LCD_BUTTON_BAR
+                bool "Show button labels along the bottom edge"
+                default y if RTK_BOARD_TTGO_TS
+                default n
+                help
+                    For boards whose three buttons sit below the screen: a label
+                    above each button (left, middle, right) shows what it does.
+        endif
+    endmenu
+
+    menu "SD card"
+        choice RTK_SD_MODE
+            prompt "SD card interface"
+            default RTK_SD_MODE_SDSPI if RTK_BOARD_TTGO_TS
+            default RTK_SD_MODE_SDMMC if SOC_SDMMC_USE_GPIO_MATRIX
+            default RTK_SD_MODE_SDSPI
+            help
+                The TTGO T-TS slot only answers in SPI mode (verified on hardware;
+                SDMMC 1-bit times out). LilyGO's own SD example also uses SPI.
+
+            config RTK_SD_MODE_SDMMC
+                bool "SDMMC (native)"
+                help
+                    On the classic ESP32 the SDMMC pins are fixed: CLK 14, CMD 15,
+                    D0 2 (D1 4, D2 12, D3 13 in 4-bit mode).
+            config RTK_SD_MODE_SDSPI
+                bool "SPI (for SPI-only breakout modules)"
+        endchoice
+
+        if RTK_SD_MODE_SDMMC
+            config RTK_SD_SDMMC_4BIT
+                bool "Use 4-bit bus"
+                default n
+                help
+                    On the classic ESP32, D2 is GPIO12, a strapping pin: a pull-up
+                    there can make the chip select 1.8 V flash and fail to boot.
+
+            if SOC_SDMMC_USE_GPIO_MATRIX
+                config RTK_SD_CLK_GPIO
+                    int "CLK GPIO"
+                    default 39
+
+                config RTK_SD_CMD_GPIO
+                    int "CMD GPIO"
+                    default 38
+
+                config RTK_SD_D0_GPIO
+                    int "D0 GPIO"
+                    default 40
+
+                if RTK_SD_SDMMC_4BIT
+                    config RTK_SD_D1_GPIO
+                        int "D1 GPIO"
+                        default 41
+                    config RTK_SD_D2_GPIO
+                        int "D2 GPIO"
+                        default 42
+                    config RTK_SD_D3_GPIO
+                        int "D3 GPIO"
+                        default 21
+                endif
+            endif
+        endif
+
+        if RTK_SD_MODE_SDSPI
+            config RTK_SD_SPI_SCLK_GPIO
+                int "SCLK GPIO"
+                default 14 if IDF_TARGET_ESP32
+                default 39
+            config RTK_SD_SPI_MOSI_GPIO
+                int "MOSI GPIO"
+                default 15 if RTK_BOARD_TTGO_TS
+                default 13 if IDF_TARGET_ESP32
+                default 38
+            config RTK_SD_SPI_MISO_GPIO
+                int "MISO GPIO"
+                default 2 if RTK_BOARD_TTGO_TS
+                default 19 if IDF_TARGET_ESP32
+                default 40
+            config RTK_SD_SPI_CS_GPIO
+                int "CS GPIO"
+                default 13 if RTK_BOARD_TTGO_TS
+                default 4 if IDF_TARGET_ESP32
+                default 41
+        endif
+
+        config RTK_SD_TIMEZONE
+            string "Time zone for file timestamps (POSIX TZ)"
+            default "CET-1CEST,M3.5.0,M10.5.0/3"
+            help
+                The system clock is set from GNSS (UTC). FAT stores local time,
+                so this converts it for the file dates shown on a PC. The default
+                is Central European time with summer time (Poland). Use "UTC0"
+                for UTC. Track file names always use UTC.
+    endmenu
+
+    menu "Buttons"
+        config RTK_BUTTON_REC_GPIO
+            int "Record button GPIO"
+            range 0 48
+            default 35 if RTK_BOARD_TTGO_TS
+            default 0
+            help
+                Starts / stops track recording. GPIO0 is the BOOT button on most
+                dev boards; on the TTGO T-TS this is the left front button.
+
+        config RTK_BUTTON_2_GPIO
+            int "Second button GPIO (-1 = none)"
+            range -1 48
+            default 34 if RTK_BOARD_TTGO_TS
+            default -1
+            help
+                No function yet; presses are logged.
+
+        config RTK_BUTTON_3_GPIO
+            int "Third button GPIO (-1 = none)"
+            range -1 48
+            default 39 if RTK_BOARD_TTGO_TS
+            default -1
+            help
+                No function yet; presses are logged.
+
+        config RTK_BUTTON_ACTIVE_LOW
+            bool "Buttons are active low"
+            default y
+            help
+                Internal pull-ups are enabled where the pin has them. GPIO 34-39
+                on the classic ESP32 have none and rely on board resistors.
+    endmenu
+
+endmenu

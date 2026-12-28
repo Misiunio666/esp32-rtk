@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" width="760" height="456" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>TTGO T-TS V1.4 to Waveshare LC29H(DA) HAT wiring</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#a8a69f"/>
+    </marker>
+    <marker id="arrow-tx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2f6fdb"/>
+    </marker>
+    <marker id="arrow-rx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e2622f"/>
+    </marker>
+  </defs>
+  <rect width="760" height="456" fill="#ffffff"/>
+
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#1f1e1d">TX goes to RX: IO32 to header pin 8, IO33 from pin 10</text>
+  <text x="24" y="50" font-size="11.5" fill="#6b6a66">TTGO T-TS V1.4 to Waveshare LC29H(DA) HAT, UART1 at 115200 baud 8N1, 3.3 V logic</text>
+
+  <!-- ESP32-S3 board -->
+  <rect x="24" y="96" width="240" height="232" rx="8" fill="none" stroke="#a8a69f" stroke-width="1.25"/>
+  <text x="144" y="120" text-anchor="middle" font-weight="600" fill="#1f1e1d">TTGO T-TS V1.4</text>
+  <text x="144" y="138" text-anchor="middle" font-size="11.5" fill="#6b6a66">side pin header</text>
+  <g text-anchor="end" fill="#1f1e1d">
+    <text x="252" y="180">5V</text>
+    <text x="252" y="220">GND</text>
+    <text x="252" y="260" font-weight="600">IO32 (UART1 TX)</text>
+    <text x="252" y="300" font-weight="600">IO33 (UART1 RX)</text>
+  </g>
+
+  <!-- Waveshare HAT -->
+  <rect x="496" y="96" width="240" height="232" rx="8" fill="none" stroke="#a8a69f" stroke-width="1.25"/>
+  <text x="616" y="120" text-anchor="middle" font-weight="600" fill="#1f1e1d">Waveshare LC29H(DA) HAT</text>
+  <text x="616" y="138" text-anchor="middle" font-size="11.5" fill="#6b6a66">40-pin header, Raspberry Pi pinout</text>
+  <g fill="#1f1e1d">
+    <text x="508" y="180">pin 2: 5V</text>
+    <text x="508" y="220">pin 6: GND</text>
+    <text x="508" y="260" font-weight="600">pin 8: module RXD</text>
+    <text x="508" y="300" font-weight="600">pin 10: module TXD</text>
+  </g>
+
+  <!-- header locator: pins 1-10, odd left column, even right column; pin 1 square -->
+  <g stroke-width="1.25">
+    <rect x="675" y="167" width="10" height="10" fill="none" stroke="#a8a69f"/>
+    <circle cx="704" cy="172" r="5" fill="#1f1e1d" stroke="#1f1e1d"/>
+    <circle cx="680" cy="188" r="5" fill="none" stroke="#a8a69f"/>
+    <circle cx="704" cy="188" r="5" fill="none" stroke="#a8a69f"/>
+    <circle cx="680" cy="204" r="5" fill="none" stroke="#a8a69f"/>
+    <circle cx="704" cy="204" r="5" fill="#1f1e1d" stroke="#1f1e1d"/>
+    <circle cx="680" cy="220" r="5" fill="none" stroke="#a8a69f"/>
+    <circle cx="704" cy="220" r="5" fill="#1f1e1d" stroke="#1f1e1d"/>
+    <circle cx="680" cy="236" r="5" fill="none" stroke="#a8a69f"/>
+    <circle cx="704" cy="236" r="5" fill="#1f1e1d" stroke="#1f1e1d"/>
+  </g>
+  <g font-size="10.5" fill="#6b6a66">
+    <text x="670" y="176" text-anchor="end">1</text>
+    <text x="714" y="240">10</text>
+    <text x="692" y="266" text-anchor="middle">pins 1 to 10</text>
+    <text x="692" y="280" text-anchor="middle">used pins filled</text>
+  </g>
+
+  <!-- wires -->
+  <path d="M264 176H496" stroke="#d64545" stroke-width="2" fill="none"/>
+  <circle cx="264" cy="176" r="3.5" fill="#d64545"/>
+  <circle cx="496" cy="176" r="3.5" fill="#d64545"/>
+
+  <path d="M264 216H496" stroke="#1f1e1d" stroke-width="2" fill="none"/>
+  <circle cx="264" cy="216" r="3.5" fill="#1f1e1d"/>
+  <circle cx="496" cy="216" r="3.5" fill="#1f1e1d"/>
+
+  <path d="M264 256H494" stroke="#2f6fdb" stroke-width="2" fill="none" marker-end="url(#arrow-tx)"/>
+  <circle cx="264" cy="256" r="3.5" fill="#2f6fdb"/>
+
+  <path d="M496 296H266" stroke="#e2622f" stroke-width="2" fill="none" marker-end="url(#arrow-rx)"/>
+  <circle cx="496" cy="296" r="3.5" fill="#e2622f"/>
+
+  <g font-size="11.5" fill="#6b6a66" text-anchor="middle">
+    <text x="380" y="168">5 V power</text>
+    <text x="380" y="208">common ground</text>
+    <text x="380" y="248">RTCM 3 corrections in</text>
+    <text x="380" y="288">NMEA out, 1 Hz</text>
+  </g>
+
+  <!-- USB supply -->
+  <rect x="64" y="376" width="160" height="56" rx="8" fill="none" stroke="#a8a69f" stroke-width="1.25"/>
+  <text x="144" y="398" text-anchor="middle" font-weight="600" fill="#1f1e1d">USB 5 V supply</text>
+  <text x="144" y="416" text-anchor="middle" font-size="11.5" fill="#6b6a66">power bank or LiPo boost</text>
+  <path d="M144 376V330" stroke="#a8a69f" stroke-width="1.25" fill="none" marker-end="url(#arrow)"/>
+  <text x="156" y="358" font-size="11.5" fill="#6b6a66">micro-USB, also console</text>
+
+  <!-- antenna -->
+  <rect x="536" y="376" width="160" height="56" rx="8" fill="none" stroke="#a8a69f" stroke-width="1.25"/>
+  <text x="616" y="398" text-anchor="middle" font-weight="600" fill="#1f1e1d">GNSS antenna</text>
+  <text x="616" y="416" text-anchor="middle" font-size="11.5" fill="#6b6a66">L1 + L5, open sky</text>
+  <path d="M616 376V330" stroke="#a8a69f" stroke-width="1.25" fill="none" marker-end="url(#arrow)"/>
+  <text x="628" y="358" font-size="11.5" fill="#6b6a66">coax cable</text>
+</svg>
