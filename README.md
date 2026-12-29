@@ -20,6 +20,14 @@ The default board is the **LilyGO TTGO T-TS V1.4** (classic ESP32, ST7735 128×1
 
 Left: the receiver in its 3D-printed case. Right: opened, with the TTGO T-TS (left) and the Waveshare LC29H(DA) HAT (right). Both were taken indoors with no antenna connected, hence `NO FIX`.
 
+<p>
+  <img src="docs/img/antenna-pole.jpg" height="220" alt="Antenna ground plane mounted on top of a broomstick">
+  <img src="docs/img/antenna-top.jpg" height="220" alt="Patch antenna in a 3D-printed holder on the ground plane, seen from above">
+  <img src="docs/img/antenna-mount.jpg" height="220" alt="3D-printed pole adapter under the ground plane">
+</p>
+
+The antenna used in the field: the patch antenna in a 3D-printed holder on a 177×145 mm aluminium plate (its ground plane), mounted on a 150 cm broomstick.
+
 ## What you need
 
 - [LC29H (DA)](https://www.waveshare.com/lc29h-gps-hat.htm?sku=25279) module [LC29H chip](https://www.quectel.com/product/gnss-lc29h/); pay attention that it should be DA chip/module variant. And yes, this is raspberry pi hat, but we will be using it without raspberry pi. Buy the module with antenna.
